@@ -75,7 +75,7 @@ class CountUpListener
 
         if ('plenta_countup' === $activeRecord->type) {
             $sql = 'UPDATE tl_content SET plentaCountUpDecimalPlaces=? WHERE id=?';
-            $this->database->prepare($sql)->executeStatement([$this->decimalPlaces, $activeRecord->id]);
+            $this->database->executeStatement($sql, [$this->decimalPlaces, $activeRecord->id]);
         }
     }
 
