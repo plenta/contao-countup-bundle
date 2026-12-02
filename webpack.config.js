@@ -1,4 +1,4 @@
-var Encore = require('@symfony/webpack-encore');
+var Encore = require('@symfony/webpack-encore').default;
 var bundleName = 'ContaoCountUpBundle';
 
 Encore
@@ -33,9 +33,6 @@ Encore
         config.useBuiltIns = 'usage';
         config.corejs = 3;
     })*/
-    .configureBabel(function(babelConfig) {
-        babelConfig.plugins.push('@babel/plugin-transform-runtime');
-    }, {})
 ;
 
 module.exports = Encore.getWebpackConfig();
